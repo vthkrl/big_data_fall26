@@ -1,4 +1,4 @@
-## How to use this code
+## Project setup
 
 All the notebooks in this repo are designed to be run via Google Colab, allowing Google Drive to be mounted as a filesystem. The code expects a folder called `Project` to be present inside the top-level `My Drive` folder, along with the subfolders `Project/datasets`, `Project/datasets/map`, `Project/runs/params`, and `Project/runs/facs`. Before running any of the notebooks, you should place the `cd_name_mapping.csv` file included in this repo into `Project/datasets`, and place the contents of this repo's `map` folder into `Project/datasets/map`. Then, you should obtain the following datasets and place them into `Project/datasets` with their corresponding names:
 
@@ -15,6 +15,10 @@ All the notebooks in this repo are designed to be run via Google Colab, allowing
 | Commuting Modes | [NYC Environment & Health](https://a816-dohbesp.nyc.gov/IndicatorPublic/data-explorer/walking-driving-and-cycling/?id=2415&MeasureID=1304&GeoType=CD&TimePeriodID=287&overlay=none) | walk_to_work.csv |
 | Infant Mortality | [Citizens' Committee for Children](https://data.cccnewyork.org/indicators/57/query/infant-mortality?ui_filters=filter%255Blocation_type%255D%255Beq%255D=3) | infant_mortality.csv |
 | Independent Living Difficulty | [NYC Environment & Health](https://a816-dohbesp.nyc.gov/IndicatorPublic/data-explorer/accessibility/?id=2145&MeasureID=692&GeoType=CD&TimePeriodID=287&overlay=none) | indep_living.csv |
+
+Note that the Citizens' Committee for Children links include query parameters to filter out unnecessary data before the download step. Make sure to keep these filters active, or the code relying on the resulting datasets may behave unexpectedly.
+
+## Running the code
 
 Once you've set up the folder structure, the first step is to run through `blockify_years.ipynb`. That notebook performs various data cleaning and restructuring tasks to get all the datasets into the same format. After running all the cells, the datasets folder should contain four new CSVs, corresponding to the four datasets that needed cleaning (it may take a couple seconds for Google Drive to update). Specific details on the cleaning process can be found in the cell at the top of the notebook.
 
