@@ -1,6 +1,6 @@
 ## How to use this code
 
-All the notebooks in this repo are designed to be run via Google Colab, allowing Google Drive to be mounted as a filesystem. The code expects a folder called `Project` to be present inside the top-level `My Drive` folder, along with the subfolders `Project/datasets`, `Project/runs/params`, and `Project/runs/facs`. Before running any of the notebooks, you should place the `cd_name_mapping.csv` file included in this repo into `Project/datasets`, and you should also obtain the following datasets and place them into `Project/datasets` with their corresponding names:
+All the notebooks in this repo are designed to be run via Google Colab, allowing Google Drive to be mounted as a filesystem. The code expects a folder called `Project` to be present inside the top-level `My Drive` folder, along with the subfolders `Project/datasets`, `Project/datasets/map`, `Project/runs/params`, and `Project/runs/facs`. Before running any of the notebooks, you should place the `cd_name_mapping.csv` file included in this repo into `Project/datasets`, and place the contents of this repo's `map` folder into `Project/datasets/map`. Then, you should obtain the following datasets and place them into `Project/datasets` with their corresponding names:
 
 | Dataset | Source | Filename |
 | ------- | ------ | -------- |
