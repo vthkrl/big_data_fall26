@@ -35,8 +35,8 @@ footer{border-top:1px solid var(--line);margin-top:38px;padding-top:18px;color:v
 <body>
 <header>
  <div class="eyebrow">Big Data Project · NYC · 59 Community Districts</div>
- <h1>Community District Quality<br> & Civil Planning Dashboard</h1>
- <p>Comparative results from Random Forest, XGBoost with KNN imputation, and a Civil Planning model. Explore model evaluation, facility recommendations, predicted improvement examples, borough trends, and the interactive district map.</p>
+ <h1>Community District Quality<br> & Civil Development Dashboard</h1>
+ <p>Comparative results from Random Forest, XGBoost with KNN imputation, and a Civil Development model. Explore model evaluation, facility recommendations, predicted improvement examples, borough trends, and the interactive district map.</p>
 </header>
 <main class="wrap">
 <nav>
@@ -46,10 +46,10 @@ footer{border-top:1px solid var(--line);margin-top:38px;padding-top:18px;color:v
 <section id="overview" class="section">
  <h2>Project overview</h2><p class="sub">A presentation view of the model outputs captured from the project notebooks.</p>
  <div class="grid">
-  <div class="card kpi"><div class="label">Models evaluated</div><div class="value">3</div><div class="note">Random Forest · XGBoost · Civil Planning</div></div>
+  <div class="card kpi"><div class="label">Models evaluated</div><div class="value">3</div><div class="note">Random Forest · XGBoost · Civil Development</div></div>
   <div class="card kpi"><div class="label">Study geography</div><div class="value">59</div><div class="note">NYC community districts</div></div>
   <div class="card kpi"><div class="label">XGBoost features</div><div class="value">29</div><div class="note">Facility and population inputs</div></div>
-  <div class="card kpi"><div class="label">Civil facility types</div><div class="value">25</div><div class="note">Detected by Civil Planning notebook</div></div>
+  <div class="card kpi"><div class="label">Civil facility types</div><div class="value">25</div><div class="note">Detected by Civil Development notebook</div></div>
  </div>
 </section>
 
@@ -57,27 +57,25 @@ footer{border-top:1px solid var(--line);margin-top:38px;padding-top:18px;color:v
  <h2>Model performance</h2><p class="sub">Reported R² values. Evaluation strategies differ across rows; use this chart as context, not a strict ranking.</p>
  <div class="grid">
   <div class="card span8">
-   <svg class="chart" viewBox="0 0 760 330" role="img" aria-label="R squared scores comparison">
+   <svg class="chart" viewBox="0 0 760 290" role="img" aria-label="R squared scores comparison">
     <text x="15" y="22" font-size="13" fill="#65718a">R² score (0 to 1)</text>
-    <g stroke="#e7ecf3" stroke-width="1"><line x1="230" y1="45" x2="230" y2="280"/><line x1="340" y1="45" x2="340" y2="280"/><line x1="450" y1="45" x2="450" y2="280"/><line x1="560" y1="45" x2="560" y2="280"/><line x1="670" y1="45" x2="670" y2="280"/></g>
-    <g fill="#65718a" font-size="11"><text x="226" y="300">0</text><text x="332" y="300">.25</text><text x="444" y="300">.50</text><text x="554" y="300">.75</text><text x="660" y="300">1.0</text></g>
-    <g font-size="13" fill="#26344c"><text x="15" y="83">Random Forest</text><text x="15" y="139">XGBoost · random holdout</text><text x="15" y="195">XGBoost · unseen districts</text><text x="15" y="251">Civil Planning</text></g>
-    <rect x="230" y="60" width="429" height="30" rx="6" fill="#315fba"/><rect x="230" y="116" width="423" height="30" rx="6" fill="#13a6a6"/><rect x="230" y="172" width="265" height="30" rx="6" fill="#df8b36"/><rect x="230" y="228" width="397" height="30" rx="6" fill="#7557c8"/>
-    <g font-size="12" font-weight="700" fill="#26344c"><text x="666" y="80">0.975</text><text x="660" y="136">0.961</text><text x="502" y="192">0.602</text><text x="634" y="248">0.902</text></g>
+    <g stroke="#e7ecf3" stroke-width="1"><line x1="230" y1="45" x2="230" y2="245"/><line x1="340" y1="45" x2="340" y2="245"/><line x1="450" y1="45" x2="450" y2="245"/><line x1="560" y1="45" x2="560" y2="245"/><line x1="670" y1="45" x2="670" y2="245"/></g>
+    <g fill="#65718a" font-size="11"><text x="226" y="265">0</text><text x="332" y="265">.25</text><text x="444" y="265">.50</text><text x="554" y="265">.75</text><text x="660" y="265">1.0</text></g>
+    <g font-size="13" fill="#26344c"><text x="15" y="83">Random Forest</text><text x="15" y="151">XGBoost + KNN</text><text x="15" y="219">Civil Development</text></g>
+    <rect x="230" y="60" width="429" height="30" rx="6" fill="#315fba"/><rect x="230" y="128" width="423" height="30" rx="6" fill="#13a6a6"/><rect x="230" y="196" width="397" height="30" rx="6" fill="#7557c8"/>
+    <g font-size="12" font-weight="700" fill="#26344c"><text x="666" y="80">0.975</text><text x="660" y="148">0.961</text><text x="634" y="216">0.902</text></g>
    </svg>
   </div>
   <div class="card span4">
    <h3 style="margin-top:0">Reported metrics</h3>
    <table><thead><tr><th>Model / evaluation</th><th>R²</th></tr></thead><tbody>
     <tr><td>Random Forest · random 80/20</td><td class="num">0.9751</td></tr>
-    <tr><td>XGBoost · random 80/20</td><td class="num">0.961</td></tr>
-    <tr><td>XGBoost · whole-district holdout</td><td class="num">0.602</td></tr>
-    <tr><td>Civil Planning · 5-fold CV</td><td class="num">0.9019 ± 0.0285</td></tr>
+    <tr><td>XGBoost + KNN · random 80/20</td><td class="num">0.961</td></tr>
+    <tr><td>Civil Development · 5-fold CV</td><td class="num">0.9019 ± 0.0285</td></tr>
    </tbody></table>
-   <div class="callout"><b>XGBoost validation insight:</b> performance decreases on fully held-out districts, indicating a generalization challenge.</div>
   </div>
  </div>
- <div class="warn">Random Forest and XGBoost random-holdout scores use random row splits; XGBoost's whole-district holdout tests a different and more demanding generalization setting. Civil Planning reports cross-validation. These are not directly equivalent evaluations.</div>
+ <div class="warn">Random Forest and XGBoost use random 80/20 row splits, while Civil Development reports 5-fold cross-validation. These evaluation methods differ, so the scores should be treated as context rather than a strict head-to-head ranking.</div>
 </section>
 
 <section id="recommendations" class="section">
@@ -85,7 +83,7 @@ footer{border-top:1px solid var(--line);margin-top:38px;padding-top:18px;color:v
  <div class="grid">
   <div class="card span6"><h3 style="margin-top:0">Random Forest · selected top categories</h3><div class="barlist" id="rfBars"></div></div>
   <div class="card span6"><h3 style="margin-top:0">XGBoost + KNN · selected top categories</h3><div class="barlist" id="xgbBars"></div></div>
-  <div class="card span12"><h3 style="margin-top:0">Civil Planning · chart-based approximate counts</h3><div class="barlist" id="civilBars"></div><div class="warn">Civil Planning counts below are approximate visual readings from the notebook chart, not exact extracted values.</div></div>
+  <div class="card span12"><h3 style="margin-top:0">Civil Development · chart-based approximate counts</h3><div class="barlist" id="civilBars"></div><div class="warn">Civil Development counts below are approximate visual readings from the notebook chart, not exact extracted values.</div></div>
  </div>
 </section>
 
@@ -95,7 +93,7 @@ footer{border-top:1px solid var(--line);margin-top:38px;padding-top:18px;color:v
   <table><thead><tr><th>Model</th><th>District</th><th>Suggested facility</th><th>Predicted / simulated gain</th></tr></thead><tbody>
    <tr><td>Random Forest</td><td>CD 307</td><td>Camps</td><td class="num">+0.03318</td></tr>
    <tr><td>XGBoost + KNN</td><td>CD 402</td><td>Camps</td><td class="num">+0.09248</td></tr>
-   <tr><td>Civil Planning</td><td>CD 201</td><td>Libraries</td><td class="num">+0.05660</td></tr>
+   <tr><td>Civil Development</td><td>CD 201</td><td>Libraries</td><td class="num">+0.05660</td></tr>
   </tbody></table>
   <div class="callout">These examples come from different districts, time periods, and model procedures. They illustrate each model's output; they are not a controlled head-to-head comparison.</div>
  </div>
@@ -126,13 +124,13 @@ footer{border-top:1px solid var(--line);margin-top:38px;padding-top:18px;color:v
 <section id="limitations" class="section">
  <h2>Interpretation and limitations</h2>
  <div class="grid">
-  <div class="card span6"><h3 style="margin-top:0">Validation</h3><p>Random row splits can place observations from the same district in both training and test sets. The whole-district holdout is a more direct test of performance on unseen districts.</p></div>
+  <div class="card span6"><h3 style="margin-top:0">Validation</h3><p>Random row splits can place observations from the same district in both training and test sets. This means the random-split scores may be more optimistic than performance on entirely new districts.</p></div>
   <div class="card span6"><h3 style="margin-top:0">Recommendations</h3><p>Facility additions are model-based counterfactual simulations. They are not causal estimates and do not guarantee real-world improvements.</p></div>
   <div class="card span6"><h3 style="margin-top:0">Different outputs</h3><p>Recommendation counts are derived from different row populations and time structures across the three notebooks. They should not be treated as equivalent totals.</p></div>
-  <div class="card span6"><h3 style="margin-top:0">Civil Planning constraints</h3><p>The Civil Planning model applies monotonic constraints to facility features. Interpret its simulated improvements with that modeling assumption in mind.</p></div>
+  <div class="card span6"><h3 style="margin-top:0">Civil Development constraints</h3><p>The Civil Development model applies monotonic constraints to facility features. Interpret its simulated improvements with that modeling assumption in mind.</p></div>
  </div>
 </section>
-<footer>NYC Community District Quality Prediction & Civil Planning · Presentation dashboard generated from the project's reported notebook outputs. Keep this HTML file and <code>output_map.html</code> in the same folder for the embedded map to work.</footer>
+<footer>NYC Community District Quality Prediction & Civil Development · Presentation dashboard generated from the project's reported notebook outputs. Keep this HTML file and <code>output_map.html</code> in the same folder for the embedded map to work.</footer>
 </main>
 <script>
 const colors={blue:"#315fba",cyan:"#13a6a6",violet:"#7557c8",orange:"#df8b36",green:"#258568"};
