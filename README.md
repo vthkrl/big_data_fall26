@@ -30,3 +30,5 @@ With that done, the next step is the main notebook: `Big_Data_Project.ipynb`. Th
 One of those models (the pyspark RandomForestRegressor, specifically) is included within the same notebook, so as soon as the training table has been built you can immediately train the model, run it, and observe its outputs.
 
 The other two models each have their own notebooks: `Civil_Planning_Model_Will.ipynb` and `xgboost_knn_vik.ipynb`. The primary notebook discussed above contains a cell to output the training table as a CSV, which you'll need to use first. Then, just run through either of the other two notebooks to train and run their models, and observe the outputs.
+
+The `Results_Presentation_atharva.ipynb` notebook can be run to generate various graphs summarizing the results from all three models. Note that the values in that notebook are currently hardcoded, so changes to the models and their outputs will not be reflected in the summary graphs unless you edit the notebook to match the new outputs.
